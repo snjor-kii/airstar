@@ -1,18 +1,22 @@
-(() => {
-  // 三个点位。x / y 是星星在插画上的位置（占宽高的百分比），已避开人物；
+(async () => {
+  // 所有文案和点位都在 content.json 里，改那个文件就行。
+  // 点位的 x / y 是星星在插画上的位置（占宽高的百分比），已避开人物；
   // key 写进 NFC 标签和二维码的网址：?spot=1&k=3046db
-  const SPOTS = [
-    { id: '1', name: '第一站', place: '应援点位 A · 地点待定', key: '3046db', x: 12, y: 28 },
-    { id: '2', name: '第二站', place: '应援点位 B · 地点待定', key: '33996d', x: 86, y: 13 },
-    { id: '3', name: '第三站', place: '应援点位 C · 地点待定', key: 'd27a88', x: 89, y: 58 }
-  ];
-  const BG = 'assets/bg.jpg';
+  const $ = s => document.querySelector(s);
+  let T;
+  try {
+    T = await (await fetch('content.json', { cache: 'no-cache' })).json();
+  } catch (e) {
+    const t = $('#toast'); t.textContent = '文案加载失败，请刷新重试'; t.classList.add('show');
+    return;
+  }
+  const SPOTS = T.spots;
+  const BG = 'assets/bg.jpg?v=8';
   const TITLE = 'assets/title.png'; // 「千里又万里」手写标题，白色透明底
   const STORE = 'airstar-v2';
   const STAR = 'M0-16C2-5 5-2 16 0C5 2 2 5 0 16C-2 5-5 2-16 0C-5-2-2-5 0-16Z';
   const SERIF = '"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif';
   const SANS = '-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-  const $ = s => document.querySelector(s);
   const byId = Object.fromEntries(SPOTS.map(s => [s.id, s]));
   const params = new URLSearchParams(location.search);
   const DEMO = params.has('demo');
@@ -35,9 +39,24 @@
     set(v) { try { localStorage.setItem(STORE, JSON.stringify(v)); } catch (e) {} },
     clear() { try { localStorage.removeItem(STORE); } catch (e) {} }
   };
-  // state = { stars: { '1': { t: 时间戳, n: 第几位 } }, all: 第几位集齐 }
+  // state = { stars: { '1': { t: 时间戳 } }, all: 第几位集齐 }
   let state = Object.assign({ stars: {}, all: null }, store.get());
   const save = () => store.set(state);
+
+  // 文案工具：tpl 把 {name} 这类占位符换成实际值；html 版会先转义文案，再把占位符换成传入的 HTML
+  const esc = v => String(v).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const tpl = (str, vars = {}) => String(str).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+  const tplHtml = (str, vars = {}) => esc(str).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+  const pick = path => path.split('.').reduce((o, k) => (o == null ? o : o[k]), T);
+  const num = n => n.toLocaleString('zh-CN');
+
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = pick(el.dataset.t) ?? ''; });
+  document.querySelectorAll('[data-t-attr]').forEach(el => el.dataset.tAttr.split(';').forEach(pair => {
+    const [attr, path] = pair.split(':');
+    el.setAttribute(attr, pick(path) ?? '');
+  }));
+  $('#howSteps').innerHTML = T.sheet.howSteps.map(t => `<li>${esc(t)}</li>`).join('');
+  $('#demoSpots').innerHTML = SPOTS.map(s => `<button data-spot="${esc(s.id)}">${esc(s.name)}</button>`).join('');
 
   $('#stars').innerHTML =
     '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
@@ -47,15 +66,14 @@
     SPOTS.map(s =>
       `<div class="star" data-id="${s.id}" style="--x:${s.x}%;--y:${s.y}%">` +
       `<svg viewBox="-20 -20 40 40" aria-hidden="true"><circle class="halo" r="34" fill="url(#haloG)"/><circle class="ring" r="9"/><path class="core" d="${STAR}"/></svg>` +
-      `<span class="star-label">${s.name}</span></div>`).join('');
+      `<span class="star-label">${esc(s.name)}</span></div>`).join('');
 
   const pad = n => String(n).padStart(2, '0');
   const fmt = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
   const litCount = () => SPOTS.filter(s => state.stars[s.id]).length;
-  const rankText = n => (n ? `第 ${n.toLocaleString('zh-CN')} 位` : '');
   function render() {
     const n = litCount();
-    $('#litNum').textContent = n;
+    $('#count').innerHTML = tplHtml(T.sky.count, { n: `<b>${n}</b>`, total: SPOTS.length });
     document.querySelectorAll('.star').forEach(g => {
       g.classList.toggle('lit', !!state.stars[g.dataset.id]);
     });
@@ -63,8 +81,8 @@
       const r = state.stars[s.id];
       return `
       <div class="row${r ? ' lit' : ''}">
-        <div><b>${s.name}</b><small>${s.place}</small></div>
-        <span class="st">${r ? `✦ 已点亮<small>${fmt(r.t)}</small>` : '待点亮'}</span>
+        <div><b>${esc(s.name)}</b><small>${esc(s.place)}</small></div>
+        <span class="st">${r ? `${esc(T.sheet.statusLit)}<small>${fmt(r.t)}</small>` : esc(T.sheet.statusPending)}</span>
       </div>`;
     }).join('');
     $('#cta').hidden = n < SPOTS.length;
@@ -81,8 +99,8 @@
 
   async function light(id) {
     const spot = byId[id];
-    if (!spot) return toast('没有找到这个应援点');
-    if (state.stars[id]) return toast(`${spot.name}已经亮过啦`);
+    if (!spot) return toast(T.toast.unknownSpot);
+    if (state.stars[id]) return toast(tpl(T.toast.already, { name: spot.name }));
     state.stars[id] = { t: Date.now() };
     save();
     render();
@@ -93,10 +111,10 @@
     try { navigator.vibrate && navigator.vibrate(30); } catch (e) {}
 
     const done = litCount() === SPOTS.length;
-    if (!done) return toast(`已点亮${spot.name}，还差 ${SPOTS.length - litCount()} 颗`);
+    if (!done) return toast(tpl(T.toast.lit, { name: spot.name, left: SPOTS.length - litCount() }));
     state.all = await hit('all');
     save();
-    toast(state.all ? `你是${rankText(state.all)}点亮三颗星的人` : '三颗星都亮了');
+    toast(state.all ? tpl(T.toast.allLitRank, { rank: num(state.all) }) : T.toast.allLit);
     setTimeout(showDone, 1400);
   }
 
@@ -162,9 +180,9 @@
 
     // 左上留白：标题（人物头部从画面 40% 宽度往右才开始）
     wash(ctx, W * .2, H * .1, W * .34, H * .1, .6);
-    glowText(ctx, 'ALL LIT · 3 / 3', L, H * .05, { size: 22, font: 'Georgia,serif', italic: true, color: '#477F9A', spacing: 3 });
-    glowText(ctx, '恭喜你，', L, H * .1, { size: 66, spacing: 6 });
-    glowText(ctx, '打卡成功！', L, H * .148, { size: 66, spacing: 6 });
+    const R = T.result;
+    glowText(ctx, tpl(R.eyebrow, { total: SPOTS.length }), L, H * .05, { size: 22, font: 'Georgia,serif', italic: true, color: '#477F9A', spacing: 3 });
+    R.title.forEach((t, i) => glowText(ctx, t, L, H * (.1 + i * .048), { size: 66, spacing: 6 }));
 
     // 三颗星，位置和星图页一致
     SPOTS.forEach(s => {
@@ -179,16 +197,15 @@
     wash(ctx, W * .22, H * .8, W * .4, H * .22, .62);
     let y = H * .64;
     if (state.all) {
-      glowText(ctx, '你是', L, y, { size: 30, spacing: 4 });
+      glowText(ctx, R.rankBefore, L, y, { size: 30, spacing: 4 });
       y += H * .062;
-      const num = state.all.toLocaleString('zh-CN');
-      const dw = glowText(ctx, '第', L, y, { size: 34, spacing: 2 });
-      const nw = glowText(ctx, num, L + dw + 10, y, { size: 104, font: 'Georgia,serif', italic: true, color: '#3d86ad', glow: 20 });
-      glowText(ctx, '位', L + dw + nw + 24, y, { size: 34, spacing: 2 });
+      const dw = glowText(ctx, R.rankPrefix, L, y, { size: 34, spacing: 2 });
+      const nw = glowText(ctx, num(state.all), L + dw + 10, y, { size: 104, font: 'Georgia,serif', italic: true, color: '#3d86ad', glow: 20 });
+      glowText(ctx, R.rankSuffix, L + dw + nw + 24, y, { size: 34, spacing: 2 });
       y += H * .038;
-      glowText(ctx, '点亮三颗星的人', L, y, { size: 30, spacing: 4 });
+      glowText(ctx, R.rankAfter, L, y, { size: 30, spacing: 4 });
     } else {
-      glowText(ctx, '三颗星都亮了。', L, y + H * .04, { size: 34, spacing: 3 });
+      glowText(ctx, R.noRank, L, y + H * .04, { size: 34, spacing: 3 });
       y += H * .07;
     }
     y += H * .022;
@@ -200,12 +217,12 @@
       glowText(ctx, `${s.name}  ${fmt(r.t || Date.now())}`, L, ry, { size: 20, font: SANS, color: '#294F62' });
     });
     y += H * .026 + SPOTS.length * H * .022 + H * .02;
-    ['沿途的光已经收好，', '也想听听你想对他说的话。'].forEach((t, i) =>
+    R.invite.forEach((t, i) =>
       glowText(ctx, t, L, y + i * H * .024, { size: 25, spacing: 2 }));
 
     const last = new Date(Math.max(...SPOTS.map(s => (state.stars[s.id] || {}).t || 0)) || Date.now());
-    glowText(ctx, '艾热 AIR · 太热爱杭州', L, H * .948, { size: 23, spacing: 3 });
-    glowText(ctx, `${last.getFullYear()}.${pad(last.getMonth() + 1)}.${pad(last.getDate())}  ·  aircans.top`, L, H * .948 + 32, { size: 17, font: 'Georgia,serif', color: '#477F9A', spacing: 1 });
+    glowText(ctx, R.footer, L, H * .948, { size: 23, spacing: 3 });
+    glowText(ctx, `${last.getFullYear()}.${pad(last.getMonth() + 1)}.${pad(last.getDate())}  ·  ${R.site}`, L, H * .948 + 32, { size: 17, font: 'Georgia,serif', color: '#477F9A', spacing: 1 });
 
     // 右下角：「千里又万里」标题，可以压在人物腿部
     const tw = W * .5, th = tw * title.height / title.width;
@@ -221,14 +238,14 @@
   async function showDone() {
     $('#done').classList.add('show');
     document.body.style.overflow = 'hidden';
-    $('#doneRank').innerHTML = state.all ? `你是第 <b>${state.all.toLocaleString('zh-CN')}</b> 位点亮三颗星的人` : '三颗星都亮了';
+    $('#doneRank').innerHTML = state.all ? tplHtml(T.done.rank, { rank: `<b>${num(state.all)}</b>` }) : esc(T.done.noRank);
     if (!resultUrl) {
       try {
         resultUrl = await makeResult();
         $('#resultImg').src = resultUrl;
         $('#resultLoading').hidden = true;
       } catch (e) {
-        $('#resultLoading').textContent = '结果图生成失败，刷新试试';
+        $('#resultLoading').textContent = T.done.failed;
       }
     }
   }
@@ -240,9 +257,9 @@
     if (!resultUrl) return;
     const a = document.createElement('a');
     a.href = resultUrl;
-    a.download = '太热爱杭州-打卡成功.jpg';
+    a.download = T.result.fileName;
     document.body.appendChild(a); a.click(); a.remove();
-    toast('如果没有自动下载，长按图片保存');
+    toast(T.toast.saveHint);
   };
 
   // 演示模式：网址加 ?demo=1 显示底部模拟按钮，计数走单独的演示命名空间
@@ -251,8 +268,8 @@
     document.querySelectorAll('#demo [data-spot]').forEach(b => b.onclick = () => light(b.dataset.spot));
     $('#reset').onclick = () => {
       state = { stars: {}, all: null }; resultUrl = '';
-      $('#resultImg').removeAttribute('src'); $('#resultLoading').hidden = false; $('#resultLoading').textContent = '正在生成结果图…';
-      store.clear(); hideDone(); render(); toast('已重置，可以重新体验');
+      $('#resultImg').removeAttribute('src'); $('#resultLoading').hidden = false; $('#resultLoading').textContent = T.done.loading;
+      store.clear(); hideDone(); render(); toast(T.toast.reset);
     };
   }
 
@@ -263,6 +280,6 @@
   if (spot) {
     const ok = byId[spot] && params.get('k') === byId[spot].key;
     try { history.replaceState(null, '', location.pathname + (DEMO ? '?demo=1' : '')); } catch (e) {}
-    setTimeout(() => ok ? light(spot) : toast('这个链接无效，请在应援点现场碰标签或扫码'), 600);
+    setTimeout(() => ok ? light(spot) : toast(T.toast.invalidLink), 600);
   }
 })();

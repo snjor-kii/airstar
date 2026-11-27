@@ -52,7 +52,7 @@ button{font:inherit;cursor:pointer}
 .how li::before{content:counter(s);position:absolute;left:0;font:italic 13px Georgia,serif;color:var(--blue)}
 
 .demo{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:2px;padding:6px 12px;background:#FFFBEFeb;border:1px dashed var(--mid);border-radius:999px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:11px;white-space:nowrap}
-.demo span{color:var(--muted);margin-right:4px}
+.demo>span:first-child{color:var(--muted);margin-right:4px}
 .demo button{border:0;background:none;color:var(--blue);padding:6px 6px;border-bottom:1px solid #95b2c288}
 .toast{position:fixed;bottom:calc(70px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,10px);opacity:0;pointer-events:none;background:var(--ink);color:#f3f8fc;padding:10px 20px;font-size:12px;letter-spacing:1px;z-index:40;transition:.25s;white-space:nowrap;border-radius:4px}
 .toast.show{opacity:1;transform:translate(-50%,0)}

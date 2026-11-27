@@ -14,11 +14,20 @@
 
 演示模式：`https://snjor-kii.github.io/airstar/?demo=1`，底部会出现模拟到达的按钮。
 
+## 修改文案
+
+页面、提示、完成页和结果图上的所有文字都在 `content.json` 里，改完提交，刷新页面就生效，不用动代码。
+
+- 只改引号里的文字，不要删引号、逗号和括号；改完可以用任意 JSON 校验工具检查一下格式。
+- `{name}` `{left}` `{rank}` `{n}` `{total}` 是占位符，会自动换成站名或数字，可以挪位置，不要改拼写。
+- `result.title`、`result.invite`、`sheet.howSteps` 是多行文字，一项就是一行。
+
 ## 修改点位
 
-编辑 `app.js` 顶部的 `SPOTS`：`name` / `place` 是展示文案；`key` 是网址里的 `k` 参数，换掉后旧标签和旧二维码就失效；`x` / `y` 是星星在插画上的位置（百分比），已避开人物，换背景图时需要重新调整。
+编辑 `content.json` 里的 `spots`：`name` / `place` 是展示文案；`key` 是网址里的 `k` 参数，换掉后旧标签和旧二维码就失效；`x` / `y` 是星星在插画上的位置（百分比），已避开人物，换背景图时需要重新调整。
 
 ## 文件
 
+- `content.json`：所有文案和点位
 - `index.html` / `style.css` / `app.js`：页面
 - `assets/bg.jpg`：星图和结果图共用的背景插画
