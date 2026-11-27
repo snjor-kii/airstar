@@ -34,7 +34,7 @@
     "statusLit": "✦ 已点亮",
     "statusPending": "待点亮",
     "viewResult": "查看打卡结果图",
-    "goMessage": "去写下寄语 ↗",
+    "goMessage": "去写下寄语 ↗︎",
     "howTitle": "怎么点亮",
     "howSteps": [
       "到达任意一个线下应援点，顺序不限",
@@ -76,7 +76,7 @@
     "loading": "正在生成结果图…",
     "failed": "结果图生成失败，刷新试试",
     "hint": "长按图片可保存或分享",
-    "goMessage": "去写下寄语 ↗",
+    "goMessage": "去写下寄语 ↗︎",
     "save": "保存结果图",
     "close": "回到星图"
   },
