@@ -7,6 +7,7 @@
     { id: '3', name: '第三站', place: '应援点位 C · 地点待定', key: 'd27a88', x: 89, y: 58 }
   ];
   const BG = 'assets/bg.jpg';
+  const TITLE = 'assets/title.png'; // 「千里又万里」手写标题，白色透明底
   const STORE = 'airstar-v2';
   const STAR = 'M0-16C2-5 5-2 16 0C5 2 2 5 0 16C-2 5-5 2-16 0C-5-2-2-5 0-16Z';
   const SERIF = '"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif';
@@ -149,7 +150,7 @@
   }
 
   async function makeResult() {
-    const img = await loadImg(BG);
+    const [img, title] = await Promise.all([loadImg(BG), loadImg(TITLE)]);
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     const W = 1080, H = Math.round(W * img.height / img.width);
     const c = document.createElement('canvas');
@@ -203,8 +204,15 @@
       glowText(ctx, t, L, y + i * H * .024, { size: 25, spacing: 2 }));
 
     const last = new Date(Math.max(...SPOTS.map(s => (state.stars[s.id] || {}).t || 0)) || Date.now());
-    glowText(ctx, '艾热 Air · 沿途的星', L, H * .948, { size: 23, spacing: 3 });
+    glowText(ctx, '艾热 AIR · 太热爱杭州', L, H * .948, { size: 23, spacing: 3 });
     glowText(ctx, `${last.getFullYear()}.${pad(last.getMonth() + 1)}.${pad(last.getDate())}  ·  aircans.top`, L, H * .948 + 32, { size: 17, font: 'Georgia,serif', color: '#477F9A', spacing: 1 });
+
+    // 右下角：「千里又万里」标题，放在鞋尖右下方的水面留白上
+    const tw = W * .17, th = tw * title.height / title.width;
+    ctx.save();
+    ctx.shadowColor = 'rgba(30,95,140,.55)'; ctx.shadowBlur = 14;
+    ctx.drawImage(title, W - tw - W * .026, H - th - H * .011, tw, th);
+    ctx.restore();
 
     return c.toDataURL('image/jpeg', .9);
   }
@@ -232,7 +240,7 @@
     if (!resultUrl) return;
     const a = document.createElement('a');
     a.href = resultUrl;
-    a.download = '沿途的星-打卡成功.jpg';
+    a.download = '太热爱杭州-打卡成功.jpg';
     document.body.appendChild(a); a.click(); a.remove();
     toast('如果没有自动下载，长按图片保存');
   };

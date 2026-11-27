@@ -18,7 +18,7 @@ button{font:inherit;cursor:pointer}
 .sky-art{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 .sky-head{position:absolute;left:6%;top:3.2%;width:36%;color:var(--deep);text-shadow:0 0 10px #ffffffe6,0 0 22px #ffffffb3}
 .eyebrow{display:block;font:italic calc(var(--col)*.024) Georgia,serif;letter-spacing:.2em;color:var(--blue);white-space:nowrap}
-.sky-head h1{font:normal calc(var(--col)*.074)/1.3 var(--serif);letter-spacing:.12em;margin:.1em 0 .15em;white-space:nowrap}
+.sky-head h1{font:normal calc(var(--col)*.064)/1.3 var(--serif);letter-spacing:.12em;margin:.1em 0 .15em;white-space:nowrap}
 .count{font-size:calc(var(--col)*.028);letter-spacing:.2em;color:var(--ink)}
 .count b{font:italic calc(var(--col)*.06) Georgia,serif;letter-spacing:0;color:#3d86ad;margin:0 .05em}
 
