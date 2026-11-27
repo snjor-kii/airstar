@@ -55,7 +55,12 @@
   function render() {
     const n = litCount();
     $('#litNum').textContent = n;
-    document.querySelectorAll('.star').forEach(g => g.classList.toggle('lit', !!state.stars[g.dataset.id]));
+    document.querySelectorAll('.star').forEach(g => {
+      const r = state.stars[g.dataset.id];
+      g.classList.toggle('lit', !!r);
+      // 星星下方的标签：点亮后带上「No.几」，截图分享时一眼能看到
+      g.querySelector('.star-label').innerHTML = byId[g.dataset.id].name + (r && r.n ? `<em>No.${r.n.toLocaleString('zh-CN')}</em>` : '');
+    });
     $('#list').innerHTML = SPOTS.map((s, i) => {
       const r = state.stars[s.id];
       return `
@@ -217,7 +222,7 @@
   async function showDone() {
     $('#done').classList.add('show');
     document.body.style.overflow = 'hidden';
-    $('#doneRank').textContent = state.all ? `你是${rankText(state.all)}点亮三颗星的人` : '三颗星都亮了';
+    $('#doneRank').innerHTML = state.all ? `你是第 <b>${state.all.toLocaleString('zh-CN')}</b> 位点亮三颗星的人` : '三颗星都亮了';
     if (!resultUrl) {
       try {
         resultUrl = await makeResult();
