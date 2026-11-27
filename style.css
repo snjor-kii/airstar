@@ -28,8 +28,6 @@ button{font:inherit;cursor:pointer}
 .star .halo{opacity:0;transition:opacity 1.2s;transform-box:fill-box;transform-origin:center}
 .star .ring{fill:none;stroke:#e6f7ff;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
 .star.lit .core{fill:url(#gold);stroke:#fff;stroke-dasharray:none;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px #3c9ee6) drop-shadow(0 0 24px #6fbdf0);animation:glow 5s ease-in-out infinite}
-.star .frame{fill:none;stroke:#477F9A;stroke-width:1;stroke-dasharray:3 2.2;opacity:0;transition:opacity 1s}
-.star.lit .frame{opacity:1;animation:breathe 5s ease-in-out infinite}
 .star.lit .halo{opacity:1;animation:halo 5s ease-in-out infinite}
 .star.pop .core{animation:pop 1s cubic-bezier(.2,1.5,.4,1),glow 5s ease-in-out 1s infinite}
 .star.pop .ring{animation:ring 1.3s ease-out}

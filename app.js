@@ -65,7 +65,7 @@
     '</defs></svg>' +
     SPOTS.map(s =>
       `<div class="star" data-id="${s.id}" style="--x:${s.x}%;--y:${s.y}%">` +
-      `<svg viewBox="-20 -20 40 40" aria-hidden="true"><circle class="halo" r="34" fill="url(#haloG)"/><circle class="ring" r="9"/><path class="core" d="${STAR}"/><path class="frame" d="${STAR}" transform="scale(1.24)"/></svg>` +
+      `<svg viewBox="-20 -20 40 40" aria-hidden="true"><circle class="halo" r="34" fill="url(#haloG)"/><circle class="ring" r="9"/><path class="core" d="${STAR}"/></svg>` +
       `<span class="star-label">${esc(s.name)}</span></div>`).join('');
 
   const pad = n => String(n).padStart(2, '0');
