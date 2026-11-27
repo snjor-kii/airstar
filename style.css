@@ -11,7 +11,7 @@ button{font:inherit;cursor:pointer}
 .brand i{font-family:Georgia,serif}
 .nav small{font-size:11px;color:var(--muted);letter-spacing:2px}
 
-.page{width:100%;max-width:480px;margin:0 auto;background:var(--cream);box-shadow:0 0 60px -20px #214b5955;min-height:calc(100vh - 52px)}
+.page{width:100%;max-width:480px;margin:0 auto;background:#f8f8ef;box-shadow:0 0 60px -20px #214b5955;min-height:calc(100vh - 52px)}
 
 /* 星图：整张插画按原比例完整显示，星星用百分比定位，任何屏幕上都不会压到人物 */
 .sky{position:relative;aspect-ratio:1200/1754;overflow:hidden;background:#bfe0f2}
@@ -34,7 +34,7 @@ button{font:inherit;cursor:pointer}
 .star-label{margin-top:.35em;padding:.15em .8em;border-radius:999px;background:#ffffffd9;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font:calc(var(--col)*.026) var(--serif);letter-spacing:.2em;color:var(--muted);white-space:nowrap;box-shadow:0 4px 12px -6px #1d465766;transition:.6s}
 .star.lit .star-label{background:#f2fbffe6;color:#2f6f8f}
 
-.sheet{position:relative;margin-top:-20px;padding:24px 22px calc(96px + env(safe-area-inset-bottom));background:var(--cream);border-radius:20px 20px 0 0}
+.sheet{position:relative;margin-top:-20px;padding:24px 22px calc(96px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#e7f3f5 0%,#eef5f4 40%,#f4f7f2 75%,#f8f8ef 100%);border-radius:20px 20px 0 0}
 .lead{color:var(--muted);font-size:13px;line-height:2}
 .list{margin-top:18px;border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:1fr auto;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)}
@@ -45,7 +45,7 @@ button{font:inherit;cursor:pointer}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 28px;background:var(--ink);color:var(--cream);border:0;border-radius:999px;font:15px var(--serif);letter-spacing:4px;text-decoration:none;box-shadow:0 12px 26px -14px #214b59}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--mid)}
-.how{margin-top:26px;padding:16px 18px;background:#fff;border:1px solid #8EB9D433;border-radius:16px}
+.how{margin-top:26px;padding:16px 18px;background:#ffffff80;border:1px solid #ffffffb0;border-radius:16px}
 .how h3{font:normal 14px var(--serif);letter-spacing:4px;margin-bottom:6px}
 .how ol{list-style:none;padding:0;counter-reset:s}
 .how li{counter-increment:s;color:var(--muted);font-size:12px;padding-left:22px;position:relative}
