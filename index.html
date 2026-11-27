@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#D4F1F7">
+<meta name="description" content="艾热 Air 线下应援集星：到达三个应援点，点亮三颗星。">
+<title>沿途的星 · 艾热 Air</title>
+<link rel="preload" as="image" href="assets/bg.jpg">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="https://aircans.top/#journey">艾热 <i>Air</i></a>
+  <small>线下应援 · 集星</small>
+</header>
+
+<main class="page">
+  <section class="sky" id="sky" aria-label="集星进度">
+    <img class="sky-art" src="assets/bg.jpg" width="1200" height="1754" alt="插画：蓝天云海中，一人抱着另一人轻轻飞起">
+    <div class="sky-head">
+      <span class="eyebrow">OFFLINE · 来时的路</span>
+      <h1>沿途的星</h1>
+      <p class="count" aria-live="polite">已点亮 <b id="litNum">0</b> / 3</p>
+    </div>
+    <div id="stars"></div>
+  </section>
+
+  <section class="sheet">
+    <p class="lead">走到一个应援点，用手机碰一碰那里的标签，就能点亮一颗星。三颗都亮起来，把想说的话留给他。</p>
+
+    <div class="list" id="list" aria-label="应援点位"></div>
+
+    <div class="cta" id="cta" hidden>
+      <button class="btn ghost" id="viewResult" type="button">查看打卡结果图</button>
+      <a class="btn" href="https://aircans.top/#messages">去写下寄语 ↗</a>
+    </div>
+
+    <div class="how">
+      <h3>怎么点亮</h3>
+      <ol>
+        <li>到达任意一个线下应援点，顺序不限</li>
+        <li>手机碰一下「碰这里」的 NFC 标签，或用相机扫旁边的二维码</li>
+        <li>在打开的页面里，看这颗星亮起来</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="demo" id="demo" role="group" aria-label="演示控制" hidden>
+  <span>演示 · 模拟到达</span>
+  <button data-spot="1">第一站</button><button data-spot="2">第二站</button><button data-spot="3">第三站</button><button id="reset">重置</button>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="done" id="done" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+  <div class="done-inner">
+    <h2 id="doneTitle">恭喜你，打卡成功！</h2>
+    <p class="rank" id="doneRank"></p>
+    <figure class="result">
+      <img id="resultImg" alt="打卡成功结果图：三颗星已点亮">
+      <span class="result-loading" id="resultLoading">正在生成结果图…</span>
+    </figure>
+    <p class="hint">长按图片可保存或分享</p>
+    <a class="btn" href="https://aircans.top/#messages">去写下寄语 ↗</a>
+    <div class="done-tools">
+      <button id="saveImg" type="button">保存结果图</button>
+      <button id="closeDone" type="button">回到星图</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=2"></script>
+</body>
+</html>
