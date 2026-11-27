@@ -110,13 +110,37 @@
     g.classList.add('pop');
     try { navigator.vibrate && navigator.vibrate(30); } catch (e) {}
 
-    const done = litCount() === SPOTS.length;
-    if (!done) return toast(tpl(T.toast.lit, { name: spot.name, left: SPOTS.length - litCount() }));
-    state.all = await hit('all');
-    save();
-    toast(state.all ? tpl(T.toast.allLitRank, { rank: num(state.all) }) : T.toast.allLit);
-    setTimeout(showDone, 1400);
+    const count = litCount();
+    const done = count === SPOTS.length;
+    // 集齐时先去拿「第几位」，弹窗出现期间请求在后台进行
+    if (done) rankReq = hit('all').then(v => { state.all = v; save(); });
+    setTimeout(() => showLit(spot, count, done), 700);
   }
+
+  // ---------- 点亮弹窗：站名 + 这一站的歌词 + 去下一站 ----------
+  let rankReq = Promise.resolve();
+  function showLit(spot, count, done) {
+    const M = T.litModal;
+    const rest = SPOTS.filter(s => !state.stars[s.id]);
+    $('#litEyebrow').textContent = tpl(M.eyebrow, { count, total: SPOTS.length });
+    $('#litName').textContent = spot.name;
+    $('#litLyric').textContent = spot.lyric || '';
+    $('#litDots').innerHTML = SPOTS.map(s =>
+      `<i class="${state.stars[s.id] ? 'on' : ''}${s.id === spot.id ? ' now' : ''}"></i>`).join('');
+    $('#litNext').textContent = done ? M.finish : M.next;
+    $('#litLeft').textContent = done ? M.finishNote : tpl(M.left, { left: rest.length, names: rest.map(s => s.name).join(' · ') });
+    const m = $('#lit');
+    m.dataset.done = done ? '1' : '';
+    m.classList.remove('show'); void m.offsetWidth; m.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function hideLit() { $('#lit').classList.remove('show'); document.body.style.overflow = ''; }
+  $('#litNext').onclick = async () => {
+    const done = $('#lit').dataset.done;
+    hideLit();
+    if (done) { await rankReq; showDone(); }
+  };
+  $('#lit').onclick = e => { if (e.target.id === 'lit' && !$('#lit').dataset.done) hideLit(); };
 
   // ---------- 结果图：用同一张插画做底，文字和星星都放在人物以外的留白处 ----------
   const loadImg = src => new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = src; });
@@ -269,7 +293,7 @@
     $('#reset').onclick = () => {
       state = { stars: {}, all: null }; resultUrl = '';
       $('#resultImg').removeAttribute('src'); $('#resultLoading').hidden = false; $('#resultLoading').textContent = T.done.loading;
-      store.clear(); hideDone(); render(); toast(T.toast.reset);
+      store.clear(); hideLit(); hideDone(); render(); toast(T.toast.reset);
     };
   }
 
