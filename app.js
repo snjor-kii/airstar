@@ -12,7 +12,7 @@
   }
   const SPOTS = T.spots;
   const BG = 'assets/bg.jpg?v=8';
-  const TITLE = 'assets/title.png'; // 「千里又万里」手写标题，白色透明底
+  const TITLE = 'assets/title.png?v=2'; // 「千里又万里」手写标题，蓝色透明底
   const STORE = 'airstar-v2';
   const STAR = 'M0-16C2-5 5-2 16 0C5 2 2 5 0 16C-2 5-5 2-16 0C-5-2-2-5 0-16Z';
   const SERIF = '"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif';
@@ -39,7 +39,7 @@
     set(v) { try { localStorage.setItem(STORE, JSON.stringify(v)); } catch (e) {} },
     clear() { try { localStorage.removeItem(STORE); } catch (e) {} }
   };
-  // state = { stars: { '1': { t: 时间戳 } }, all: 第几位集齐 }
+  // state = { stars: { '1': { t: 时间戳 } }, all: 第几位集齐, name: 用户 ID（'' 为匿名，未填过时没有这个字段） }
   let state = Object.assign({ stars: {}, all: null }, store.get());
   const save = () => store.set(state);
 
@@ -138,8 +138,39 @@
   $('#litNext').onclick = async () => {
     const done = $('#lit').dataset.done;
     hideLit();
-    if (done) { await rankReq; showDone(); }
+    if (done) toResult();
   };
+
+  // ---------- 填写 ID 弹窗：集齐后、看结果图前填一次，可以匿名 ----------
+  let idDone = null;
+  function askId() {
+    $('#idNote').textContent = T.idModal.note;
+    $('#idNote').classList.remove('warn');
+    $('#idInput').value = state.name || '';
+    const m = $('#idm');
+    m.classList.remove('show'); void m.offsetWidth; m.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    return new Promise(ok => { idDone = ok; });
+  }
+  function setId(name) {
+    state.name = name; save(); resultUrl = '';
+    $('#idm').classList.remove('show'); document.body.style.overflow = '';
+    if (idDone) { idDone(); idDone = null; }
+  }
+  $('#idForm').onsubmit = e => {
+    e.preventDefault();
+    const name = $('#idInput').value.trim().replace(/^[@＠]+/, '').trim();
+    if (!name) { $('#idNote').textContent = T.idModal.empty; $('#idNote').classList.add('warn'); return $('#idInput').focus(); }
+    $('#idInput').blur();
+    setId(name);
+  };
+  $('#idAnon').onclick = () => setId('');
+
+  async function toResult() {
+    if (state.name === undefined) await askId();
+    await rankReq;
+    showDone();
+  }
   $('#lit').onclick = e => { if (e.target.id === 'lit' && !$('#lit').dataset.done) hideLit(); };
 
   // ---------- 结果图：用同一张插画做底，文字和星星都放在人物以外的留白处 ----------
@@ -220,6 +251,20 @@
     // 左下留白：第几位 + 打卡记录 + 寄语引导 + 署名
     wash(ctx, W * .22, H * .8, W * .4, H * .22, .62);
     let y = H * .64;
+    if (state.name) {
+      // @ 用斜体西文，名字用正体（中文不做斜体）；太长时先缩小字号，再截断加省略号，不压到人物
+      const max = W * .3;
+      const width = (name, size) => {
+        ctx.font = `italic ${size}px Georgia,serif`; const a = ctx.measureText(R.idPrefix).width;
+        ctx.font = `${size}px ${SERIF}`; return a + 6 + ctx.measureText(name).width + [...name].length;
+      };
+      let name = state.name, size = 40;
+      while (size > 26 && width(name, size) > max) size -= 2;
+      while ([...name].length > 1 && width(name, size) > max) name = [...name].slice(0, -2).join('') + '…';
+      const py = y - H * .052;
+      const aw = glowText(ctx, R.idPrefix, L, py, { size, font: 'Georgia,serif', italic: true, color: '#3d86ad', glow: 18 });
+      glowText(ctx, name, L + aw + 6, py, { size, color: '#3d86ad', spacing: 1, glow: 18 });
+    }
     if (state.all) {
       glowText(ctx, R.rankBefore, L, y, { size: 30, spacing: 4 });
       y += H * .062;
@@ -251,7 +296,7 @@
     // 右下角：「千里又万里」标题，可以压在人物腿部
     const tw = W * .5, th = tw * title.height / title.width;
     ctx.save();
-    ctx.shadowColor = 'rgba(30,95,140,.55)'; ctx.shadowBlur = 14;
+    ctx.shadowColor = 'rgba(255,255,255,.95)'; ctx.shadowBlur = 18;
     ctx.drawImage(title, W - tw - W * .07, H - th - H * .05, tw, th);
     ctx.restore();
 
@@ -276,7 +321,7 @@
   function hideDone() { $('#done').classList.remove('show'); document.body.style.overflow = ''; }
 
   $('#closeDone').onclick = hideDone;
-  $('#viewResult').onclick = showDone;
+  $('#viewResult').onclick = toResult;
   $('#saveImg').onclick = () => {
     if (!resultUrl) return;
     const a = document.createElement('a');
@@ -292,6 +337,7 @@
     document.querySelectorAll('#demo [data-spot]').forEach(b => b.onclick = () => light(b.dataset.spot));
     $('#reset').onclick = () => {
       state = { stars: {}, all: null }; resultUrl = '';
+      $('#idm').classList.remove('show'); idDone = null;
       $('#resultImg').removeAttribute('src'); $('#resultLoading').hidden = false; $('#resultLoading').textContent = T.done.loading;
       store.clear(); hideLit(); hideDone(); render(); toast(T.toast.reset);
     };

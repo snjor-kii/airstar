@@ -51,6 +51,16 @@
     "finishNote": "三颗星都亮了"
   },
 
+  "idModal": {
+    "eyebrow": "最后一步",
+    "title": "留下你的 ID",
+    "note": "会以 @ID 的样子印在结果图上",
+    "placeholder": "输入你的 ID",
+    "empty": "还没有填写 ID，也可以选择匿名",
+    "submit": "生成结果图",
+    "anonymous": "匿名生成"
+  },
+
   "toast": {
     "already": "{name}已经亮过啦",
     "unknownSpot": "没有找到这个应援点",
@@ -74,6 +84,7 @@
   "result": {
     "eyebrow": "ALL LIT · {total} / {total}",
     "title": ["装载音符", "表达爱"],
+    "idPrefix": "@",
     "rankBefore": "你是",
     "rankPrefix": "第",
     "rankSuffix": "位",

@@ -7,7 +7,7 @@
 <meta name="description" content="" data-t-attr="content:page.description">
 <title data-t="page.title"></title>
 <link rel="preload" as="image" href="assets/bg.jpg?v=8">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <header class="nav">
@@ -61,6 +61,18 @@
   </div>
 </div>
 
+<div class="lit-modal" id="idm" role="dialog" aria-modal="true" aria-labelledby="idTitle">
+  <form class="lit-card" id="idForm" autocomplete="off">
+    <div class="lit-star" aria-hidden="true"><svg viewBox="-40 -40 80 80"><circle class="lit-halo" r="38" fill="url(#haloG)"/><circle class="lit-ring" r="14"/><g transform="scale(1.35)"><path class="lit-core" d="M0-16C2-5 5-2 16 0C5 2 2 5 0 16C-2 5-5 2-16 0C-5-2-2-5 0-16Z"/></g></svg></div>
+    <span class="lit-eyebrow" data-t="idModal.eyebrow"></span>
+    <h3 class="lit-name id-title" id="idTitle" data-t="idModal.title"></h3>
+    <p class="id-note" id="idNote"></p>
+    <label class="id-field"><span aria-hidden="true">@</span><input id="idInput" type="text" maxlength="16" enterkeyhint="done" data-t-attr="placeholder:idModal.placeholder;aria-label:idModal.placeholder"></label>
+    <button class="btn lit-btn" type="submit" data-t="idModal.submit"></button>
+    <button class="id-anon" id="idAnon" type="button" data-t="idModal.anonymous"></button>
+  </form>
+</div>
+
 <div class="done" id="done" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
   <div class="done-inner">
     <h2 id="doneTitle" data-t="done.title"></h2>
@@ -78,6 +90,6 @@
   </div>
 </div>
 
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
