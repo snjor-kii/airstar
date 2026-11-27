@@ -256,14 +256,14 @@
       const max = W * .3;
       const width = (name, size) => {
         ctx.font = `italic ${size}px Georgia,serif`; const a = ctx.measureText(R.idPrefix).width;
-        ctx.font = `${size}px ${SERIF}`; return a + 6 + ctx.measureText(name).width + [...name].length;
+        ctx.font = `${size}px ${SERIF}`; return a + 5 + ctx.measureText(name).width + 2 * [...name].length;
       };
-      let name = state.name, size = 40;
-      while (size > 26 && width(name, size) > max) size -= 2;
+      let name = state.name, size = 26;
+      while (size > 20 && width(name, size) > max) size -= 2;
       while ([...name].length > 1 && width(name, size) > max) name = [...name].slice(0, -2).join('') + '…';
-      const py = y - H * .052;
-      const aw = glowText(ctx, R.idPrefix, L, py, { size, font: 'Georgia,serif', italic: true, color: '#3d86ad', glow: 18 });
-      glowText(ctx, name, L + aw + 6, py, { size, color: '#3d86ad', spacing: 1, glow: 18 });
+      const py = y - H * .034;
+      const aw = glowText(ctx, R.idPrefix, L, py, { size, font: 'Georgia,serif', italic: true, color: '#3d86ad', glow: 14 });
+      glowText(ctx, name, L + aw + 5, py, { size, color: '#3d86ad', spacing: 2, glow: 14 });
     }
     if (state.all) {
       glowText(ctx, R.rankBefore, L, y, { size: 30, spacing: 4 });
