@@ -20,30 +20,27 @@ button{font:inherit;cursor:pointer}
 .eyebrow{display:block;font:italic calc(var(--col)*.024) Georgia,serif;letter-spacing:.2em;color:var(--blue);white-space:nowrap}
 .sky-head h1{font:normal calc(var(--col)*.074)/1.3 var(--serif);letter-spacing:.12em;margin:.1em 0 .15em;white-space:nowrap}
 .count{font-size:calc(var(--col)*.028);letter-spacing:.2em;color:var(--ink)}
-.count b{font:italic calc(var(--col)*.06) Georgia,serif;letter-spacing:0;color:#b9862a;margin:0 .05em}
+.count b{font:italic calc(var(--col)*.06) Georgia,serif;letter-spacing:0;color:#3d86ad;margin:0 .05em}
 
 .star{position:absolute;left:var(--x);top:var(--y);width:calc(var(--col)*.12);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center}
 .star svg{width:100%;height:auto;overflow:visible}
 .star .core{fill:#ffffffb3;stroke:#477F9A;stroke-width:1.2;stroke-dasharray:3 2.2;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 2px 6px #1d465759);transform-box:fill-box;transform-origin:center;animation:breathe 3.4s ease-in-out infinite}
 .star .halo{opacity:0;transition:opacity 1.2s}
-.star .ring{fill:none;stroke:#fff3cf;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
-.star.lit .core{fill:url(#gold);stroke:#fffaf0;stroke-dasharray:none;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #ffd27acc);animation:none}
+.star .ring{fill:none;stroke:#e6f7ff;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.star.lit .core{fill:url(#gold);stroke:#fff;stroke-dasharray:none;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 12px #5fb3e8) drop-shadow(0 0 22px #9fd8f8);animation:none}
 .star.lit .halo{opacity:1}
 .star.pop .core{animation:pop 1s cubic-bezier(.2,1.5,.4,1)}
 .star.pop .ring{animation:ring 1.3s ease-out}
 .star-label{margin-top:.35em;padding:.15em .8em;border-radius:999px;background:#ffffffd9;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font:calc(var(--col)*.026) var(--serif);letter-spacing:.2em;color:var(--muted);white-space:nowrap;box-shadow:0 4px 12px -6px #1d465766;transition:.6s}
-.star.lit .star-label{background:#fff8e6e6;color:#8a5f12}
-.star-label em{display:block;font:italic calc(var(--col)*.024)/1.3 Georgia,serif;letter-spacing:.05em;text-align:center;color:#b9862a}
+.star.lit .star-label{background:#f2fbffe6;color:#2f6f8f}
 
 .sheet{position:relative;margin-top:-20px;padding:24px 22px calc(96px + env(safe-area-inset-bottom));background:var(--cream);border-radius:20px 20px 0 0}
 .lead{color:var(--muted);font-size:13px;line-height:2}
 .list{margin-top:18px;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:42px 1fr auto;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)}
-.row .no{font:italic 20px Georgia,serif;color:var(--mid)}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)}
 .row b{font:normal 15px var(--serif);letter-spacing:2px}
 .row small{display:block;color:var(--muted);font-size:11px;line-height:1.6}
 .row .st{font-size:11px;color:#7891a3;letter-spacing:1px;text-align:right}
-.row.lit .no{color:#b9862a}
 .row.lit .st{color:var(--blue)}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 28px;background:var(--ink);color:var(--cream);border:0;border-radius:999px;font:15px var(--serif);letter-spacing:4px;text-decoration:none;box-shadow:0 12px 26px -14px #214b59}
@@ -70,7 +67,7 @@ button{font:inherit;cursor:pointer}
 @supports (height:1dvh){.result{width:min(100%,calc(62dvh*1200/1754),400px)}}
 .result img{display:block;width:100%;height:100%;object-fit:cover;-webkit-touch-callout:default}
 .result-loading{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--muted)}
-.rank{margin-top:-8px;font:15px/1.4 var(--serif);letter-spacing:.12em;color:#9a6a14}
+.rank{margin-top:-8px;font:15px/1.4 var(--serif);letter-spacing:.12em;color:#2f6f8f}
 .rank b{font:italic 34px Georgia,serif;letter-spacing:0;margin:0 .1em;vertical-align:-4px}
 .rank:empty{display:none}
 .hint{font-size:11px;color:#7891a3;letter-spacing:1px}

@@ -40,8 +40,8 @@
 
   $('#stars').innerHTML =
     '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
-    '<radialGradient id="gold"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#FFF3CC"/><stop offset="1" stop-color="#F2C66D"/></radialGradient>' +
-    '<radialGradient id="haloG"><stop offset="0" stop-color="#FFF6DA" stop-opacity=".9"/><stop offset=".45" stop-color="#FFE7A8" stop-opacity=".35"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="gold"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#E6F6FF"/><stop offset="1" stop-color="#7EC4EE"/></radialGradient>' +
+    '<radialGradient id="haloG"><stop offset="0" stop-color="#F2FBFF" stop-opacity=".95"/><stop offset=".45" stop-color="#A9DAF5" stop-opacity=".55"/><stop offset="1" stop-color="#BFE4F7" stop-opacity="0"/></radialGradient>' +
     '</defs></svg>' +
     SPOTS.map(s =>
       `<div class="star" data-id="${s.id}" style="--x:${s.x}%;--y:${s.y}%">` +
@@ -56,18 +56,14 @@
     const n = litCount();
     $('#litNum').textContent = n;
     document.querySelectorAll('.star').forEach(g => {
-      const r = state.stars[g.dataset.id];
-      g.classList.toggle('lit', !!r);
-      // 星星下方的标签：点亮后带上「No.几」，截图分享时一眼能看到
-      g.querySelector('.star-label').innerHTML = byId[g.dataset.id].name + (r && r.n ? `<em>No.${r.n.toLocaleString('zh-CN')}</em>` : '');
+      g.classList.toggle('lit', !!state.stars[g.dataset.id]);
     });
-    $('#list').innerHTML = SPOTS.map((s, i) => {
+    $('#list').innerHTML = SPOTS.map(s => {
       const r = state.stars[s.id];
       return `
       <div class="row${r ? ' lit' : ''}">
-        <span class="no">0${i + 1}</span>
         <div><b>${s.name}</b><small>${s.place}</small></div>
-        <span class="st">${r ? `✦ ${r.n ? rankText(r.n) + '点亮' : '已点亮'}<small>${fmt(r.t)}</small>` : '待点亮'}</span>
+        <span class="st">${r ? `✦ 已点亮<small>${fmt(r.t)}</small>` : '待点亮'}</span>
       </div>`;
     }).join('');
     $('#cta').hidden = n < SPOTS.length;
@@ -86,7 +82,7 @@
     const spot = byId[id];
     if (!spot) return toast('没有找到这个应援点');
     if (state.stars[id]) return toast(`${spot.name}已经亮过啦`);
-    state.stars[id] = { t: Date.now(), n: null };
+    state.stars[id] = { t: Date.now() };
     save();
     render();
     const g = document.querySelector(`.star[data-id="${id}"]`);
@@ -96,15 +92,11 @@
     try { navigator.vibrate && navigator.vibrate(30); } catch (e) {}
 
     const done = litCount() === SPOTS.length;
-    const [n, all] = await Promise.all([hit('spot-' + id), done ? hit('all') : null]);
-    state.stars[id].n = n;
-    if (done) state.all = all;
+    if (!done) return toast(`已点亮${spot.name}，还差 ${SPOTS.length - litCount()} 颗`);
+    state.all = await hit('all');
     save();
-    render();
-
-    const left = SPOTS.length - litCount();
-    if (done) { toast(all ? `你是${rankText(all)}点亮三颗星的人` : '三颗星都亮了'); setTimeout(showDone, 1400); }
-    else toast(`${n ? `你是${rankText(n)}点亮${spot.name}的人` : `已点亮${spot.name}`}，还差 ${left} 颗`);
+    toast(state.all ? `你是${rankText(state.all)}点亮三颗星的人` : '三颗星都亮了');
+    setTimeout(showDone, 1400);
   }
 
   // ---------- 结果图：用同一张插画做底，文字和星星都放在人物以外的留白处 ----------
@@ -140,19 +132,19 @@
 
   function drawStar(ctx, cx, cy, s) {
     const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, s * 3.2);
-    halo.addColorStop(0, 'rgba(255,246,218,.95)');
-    halo.addColorStop(.4, 'rgba(255,231,168,.4)');
-    halo.addColorStop(1, 'rgba(255,231,168,0)');
+    halo.addColorStop(0, 'rgba(242,251,255,.95)');
+    halo.addColorStop(.4, 'rgba(150,210,245,.6)');
+    halo.addColorStop(1, 'rgba(185,225,247,0)');
     ctx.fillStyle = halo;
     ctx.beginPath(); ctx.arc(cx, cy, s * 3.2, 0, Math.PI * 2); ctx.fill();
     ctx.save();
     ctx.translate(cx, cy); ctx.scale(s / 16, s / 16);
     const p = new Path2D(STAR);
     const fill = ctx.createRadialGradient(0, 0, 0, 0, 0, 16);
-    fill.addColorStop(0, '#fff'); fill.addColorStop(.45, '#FFF3CC'); fill.addColorStop(1, '#F2C66D');
-    ctx.shadowColor = 'rgba(255,210,122,.95)'; ctx.shadowBlur = 24;
+    fill.addColorStop(0, '#fff'); fill.addColorStop(.45, '#E6F6FF'); fill.addColorStop(1, '#7EC4EE');
+    ctx.shadowColor = 'rgba(90,175,230,.95)'; ctx.shadowBlur = 30;
     ctx.fillStyle = fill; ctx.fill(p);
-    ctx.shadowBlur = 0; ctx.lineWidth = 1.2; ctx.strokeStyle = '#fffaf0'; ctx.stroke(p);
+    ctx.shadowBlur = 0; ctx.lineWidth = 1.2; ctx.strokeStyle = '#ffffff'; ctx.stroke(p);
     ctx.restore();
   }
 
@@ -179,7 +171,7 @@
       drawStar(ctx, x, y, W * .034);
       ctx.font = `24px ${SERIF}`;
       const w = ctx.measureText(s.name).width + 4 * [...s.name].length;
-      glowText(ctx, s.name, x - w / 2, y + W * .075, { size: 24, color: '#8a5f12', spacing: 4 });
+      glowText(ctx, s.name, x - w / 2, y + W * .075, { size: 24, color: '#2f6f8f', spacing: 4 });
     });
 
     // 左下留白：第几位 + 打卡记录 + 寄语引导 + 署名
@@ -190,7 +182,7 @@
       y += H * .062;
       const num = state.all.toLocaleString('zh-CN');
       const dw = glowText(ctx, '第', L, y, { size: 34, spacing: 2 });
-      const nw = glowText(ctx, num, L + dw + 10, y, { size: 104, font: 'Georgia,serif', italic: true, color: '#b9862a', glow: 20 });
+      const nw = glowText(ctx, num, L + dw + 10, y, { size: 104, font: 'Georgia,serif', italic: true, color: '#3d86ad', glow: 20 });
       glowText(ctx, '位', L + dw + nw + 24, y, { size: 34, spacing: 2 });
       y += H * .038;
       glowText(ctx, '点亮三颗星的人', L, y, { size: 30, spacing: 4 });
@@ -204,8 +196,7 @@
     SPOTS.forEach((s, i) => {
       const r = state.stars[s.id] || {};
       const ry = y + H * .026 + i * H * .022;
-      glowText(ctx, `0${i + 1}`, L, ry, { size: 20, font: 'Georgia,serif', italic: true, color: '#b9862a' });
-      glowText(ctx, `${s.name}  ${fmt(r.t || Date.now())}${r.n ? '  · ' + rankText(r.n) : ''}`, L + 38, ry, { size: 19, font: SANS, color: '#294F62' });
+      glowText(ctx, `${s.name}  ${fmt(r.t || Date.now())}`, L, ry, { size: 20, font: SANS, color: '#294F62' });
     });
     y += H * .026 + SPOTS.length * H * .022 + H * .02;
     ['沿途的光已经收好，', '也想听听你想对他说的话。'].forEach((t, i) =>
