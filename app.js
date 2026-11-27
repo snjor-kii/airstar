@@ -61,7 +61,7 @@
   $('#stars').innerHTML =
     '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
     '<radialGradient id="gold"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#E6F6FF"/><stop offset="1" stop-color="#7EC4EE"/></radialGradient>' +
-    '<radialGradient id="haloG"><stop offset="0" stop-color="#F2FBFF" stop-opacity=".95"/><stop offset=".45" stop-color="#A9DAF5" stop-opacity=".55"/><stop offset="1" stop-color="#BFE4F7" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="haloG"><stop offset="0" stop-color="#F2FBFF" stop-opacity=".95"/><stop offset=".3" stop-color="#C9EBFC" stop-opacity=".8"/><stop offset=".6" stop-color="#6FBDF0" stop-opacity=".4"/><stop offset="1" stop-color="#8FCFF5" stop-opacity="0"/></radialGradient>' +
     '</defs></svg>' +
     SPOTS.map(s =>
       `<div class="star" data-id="${s.id}" style="--x:${s.x}%;--y:${s.y}%">` +
