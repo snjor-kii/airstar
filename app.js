@@ -207,8 +207,8 @@
     glowText(ctx, '艾热 AIR · 太热爱杭州', L, H * .948, { size: 23, spacing: 3 });
     glowText(ctx, `${last.getFullYear()}.${pad(last.getMonth() + 1)}.${pad(last.getDate())}  ·  aircans.top`, L, H * .948 + 32, { size: 17, font: 'Georgia,serif', color: '#477F9A', spacing: 1 });
 
-    // 右下角：「千里又万里」标题，放在鞋尖右下方的水面留白上
-    const tw = W * .17, th = tw * title.height / title.width;
+    // 右下角：「千里又万里」标题，可以压在人物腿部
+    const tw = W * .4, th = tw * title.height / title.width;
     ctx.save();
     ctx.shadowColor = 'rgba(30,95,140,.55)'; ctx.shadowBlur = 14;
     ctx.drawImage(title, W - tw - W * .026, H - th - H * .011, tw, th);
