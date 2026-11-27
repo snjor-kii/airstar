@@ -208,10 +208,10 @@
     glowText(ctx, `${last.getFullYear()}.${pad(last.getMonth() + 1)}.${pad(last.getDate())}  ·  aircans.top`, L, H * .948 + 32, { size: 17, font: 'Georgia,serif', color: '#477F9A', spacing: 1 });
 
     // 右下角：「千里又万里」标题，可以压在人物腿部
-    const tw = W * .4, th = tw * title.height / title.width;
+    const tw = W * .5, th = tw * title.height / title.width;
     ctx.save();
     ctx.shadowColor = 'rgba(30,95,140,.55)'; ctx.shadowBlur = 14;
-    ctx.drawImage(title, W - tw - W * .026, H - th - H * .011, tw, th);
+    ctx.drawImage(title, W - tw - W * .07, H - th - H * .05, tw, th);
     ctx.restore();
 
     return c.toDataURL('image/jpeg', .9);
