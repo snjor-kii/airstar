@@ -289,9 +289,8 @@
     R.invite.forEach((t, i) =>
       glowText(ctx, t, L, y + i * H * .024, { size: 25, spacing: 2 }));
 
-    const last = new Date(Math.max(...SPOTS.map(s => (state.stars[s.id] || {}).t || 0)) || Date.now());
     glowText(ctx, R.footer, L, H * .948, { size: 23, spacing: 3 });
-    glowText(ctx, `${last.getFullYear()}.${pad(last.getMonth() + 1)}.${pad(last.getDate())}  ·  ${R.site}`, L, H * .948 + 32, { size: 17, font: 'Georgia,serif', color: '#477F9A', spacing: 1 });
+    glowText(ctx, R.credits, L, H * .948 + 32, { size: 17, font: `Georgia,${SERIF}`, color: '#477F9A', spacing: 1 });
 
     // 右下角：「千里又万里」标题，可以压在人物腿部
     const tw = W * .5, th = tw * title.height / title.width;

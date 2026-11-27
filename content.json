@@ -2,7 +2,7 @@
   "_说明": "页面上的所有文案都在这里。只改引号里的文字，不要删引号和逗号。花括号里的 {name} {left} {rank} {n} {total} 是占位符，会自动换成对应的数字或站名，可以挪位置，不要改拼写。改完保存，刷新页面就生效。",
 
   "page": {
-    "title": "太热爱杭州 · 艾热 AIR",
+    "title": "太热爱杭州站 · 艾热 AIR",
     "description": "艾热 AIR 线下应援集星：到达三个应援点，点亮三颗星。"
   },
 
@@ -19,7 +19,7 @@
 
   "sky": {
     "eyebrow": "OFFLINE",
-    "title": "太热爱杭州",
+    "title": "太热爱杭州站",
     "count": "已点亮 {n} / {total}"
   },
 
@@ -91,9 +91,9 @@
     "rankAfter": "点亮三颗星的人",
     "noRank": "三颗星都亮了。",
     "invite": ["空气罐头收集星光，", "也寄存你想对他说的话。"],
-    "footer": "艾热 AIR · 太热爱杭州",
-    "site": "aircans.top",
-    "fileName": "太热爱杭州-打卡成功.jpg"
+    "footer": "艾热 AIR · 太热爱杭州站",
+    "credits": "Credits  策划@整点玫瑰",
+    "fileName": "太热爱杭州站-打卡成功.jpg"
   },
 
   "demo": {
